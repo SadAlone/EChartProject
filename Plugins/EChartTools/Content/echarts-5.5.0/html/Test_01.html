@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" style="height:100%"></html>
+<head>
+    <meta charset="utf-8" />
+</head>
+<body style="height: 100%; margin: 0;">
+    <div id="container" style="height: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"></div>
+
+    <script type="text/javascript" src="../dist/echarts.min.js"></script>
+    <script type="text/javascript">
+         //  初始化实例对象 echarts.init(DOM容器)
+        var chartDom = document.getElementById('container');
+        var myChart = echarts.init(chartDom, null, {
+            renderer:'canvas',
+            useDirtyRect:false
+        });
+
+        var app = {};
+        var option;
+
+        option = {
+            angleAxis: {},
+            radiusAxis: {
+                type: 'category',
+                data: ['Mon', 'Tue', 'Wed', 'Thu'],
+                z: 20
+            },
+            polar: {},
+            series: [
+                {
+                type: 'bar',
+                data: [1, 2, 3, 4],
+                coordinateSystem: 'polar',
+                name: 'A',
+                stack: 'a',
+                emphasis: {
+                    focus: 'series'
+                }
+                },
+                {
+                type: 'bar',
+                data: [2, 4, 6, 8],
+                coordinateSystem: 'polar',
+                name: 'B',
+                stack: 'a',
+                emphasis: {
+                    focus: 'series'
+                }
+                },
+                {
+                type: 'bar',
+                data: [1, 1, 1, 1],
+                coordinateSystem: 'polar',
+                name: 'C',
+                stack: 'a',
+                emphasis: {
+                    focus: 'series'
+                }
+                }
+                
+            ],
+            legend: {
+                show: true,
+                data: ['A', 'B', 'C']
+            }
+           // animationDuration: 0,
+          //  animationEasing: 'cubicInOut'
+        };
+
+            myChart.setOption(option, true);
+            window.addEventListener('resize', myChart.resize);
+    </script>
+</body>
+</html>

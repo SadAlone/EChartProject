@@ -1,0 +1,13 @@
+{
+	"RemapUnityFiles": 
+	{
+		"Module.EChartTools.cpp.obj": [
+			"EChartTools.cpp.obj",
+			"EChartWebBrowser.cpp.obj"
+		],
+		"Module.EChartTools.gen.cpp.obj": [
+			"EChartTools.init.gen.cpp.obj",
+			"EChartWebBrowser.gen.cpp.obj"
+		]
+	}
+}

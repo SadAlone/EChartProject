@@ -1,0 +1,2 @@
+D:\UE_Pro\EChartTest\Plugins\EChartTools\Intermediate\Build\Win64\UE4Editor\Development\EChartTools\Definitions.EChartTools.h
+D:\UE_Pro\EChartTest\Plugins\EChartTools\Source\EChartTools\Public\EChartTools.h

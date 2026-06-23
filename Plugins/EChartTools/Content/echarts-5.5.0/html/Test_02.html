@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" style="height:100%"></html>
+<head>
+    <meta charset="utf-8" />
+</head>
+<body style="height: 100%; margin: 0;">
+    <div id="container" style="height: 100%; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"></div>
+
+    <script type="text/javascript" src="../dist/echarts.min.js"></script>
+    <script type="text/javascript" src="../dist/jquery.min.js"></script>
+    <script type="text/javascript" >
+         //  初始化实例对象 echarts.init(DOM容器)
+        var chartDom = document.getElementById('container');
+        var myChart = echarts.init(chartDom, null, {
+            renderer:'canvas',
+            useDirtyRect:false
+        });
+
+     //   var option;
+
+        var s_val = 1048;
+        var d_val = 735;
+        var e_val = 580;
+        var u_val = 484;
+        var v_val = 300;
+
+        function Set(){
+            option = {
+                tooltip: {
+                    trigger: 'item'
+                 },
+                legend: {
+                    top: '5%',
+                    left: 'center'
+                },
+                 series: [
+                    {
+                        name: 'Access From',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        avoidLabelOverlap: false,
+                        itemStyle: {
+                            borderRadius: 10,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        },
+                        label: {
+                            show: false,
+                            position: 'center'
+                        },
+                        emphasis: {
+                            label: {
+                            show: true,
+                            fontSize: 40,
+                            fontWeight: 'bold'
+                            }
+                        },
+                        labelLine: {
+                            show: false
+                        },
+                        data: [
+                            { value: s_val, name: 'Search Engine' },
+                            { value: d_val, name: 'Direct' },
+                            { value: e_val, name: 'Email' },
+                            { value: u_val, name: 'Union Ads' },
+                            { value: v_val, name: 'Video Ads' }
+                        ]
+                    }
+                ]
+            }
+        }
+
+        function SetDataValue() {
+            ue.obj.getsval().then(function(ReturnValue){
+                s_val = ReturnValue;
+            });
+            ue.obj.getdval().then(function(ReturnValue){
+                d_val = ReturnValue;
+            });
+            ue.obj.geteval().then(function(ReturnValue){
+                e_val = ReturnValue;
+            });
+            ue.obj.getuval().then(function(ReturnValue){
+                u_val = ReturnValue;
+            });
+            ue.obj.getvval().then(function(ReturnValue){
+                v_val = ReturnValue;
+            });
+        }
+        
+        SetDataValue();
+
+        setInterval(function(){
+            SetDataValue();
+            Set();
+		    myChart.setOption(option);
+        }, 1000)
+
+     
+        // myChart.setOption(option, true);
+        // window.addEventListener('resize', myChart.resize);
+    </script>
+</body>
+</html>
+    <!-- !--window.addEventListener('resize', myChart.resize); -->

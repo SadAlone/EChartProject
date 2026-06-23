@@ -1,0 +1,13 @@
+/NOLOGO
+/errorReport:prompt
+/MACHINE:x64
+/SUBSYSTEM:WINDOWS
+/DEF
+/NAME:"UE4Editor-EChartTools-0001.dll"
+/IGNORE:4221
+/NODEFAULTLIB
+"D:\UE427\UnrealEngine-4.27.0\Engine\Intermediate\Build\Win64\UE4Editor\Development\Engine\SharedPCH.Engine.ShadowErrors.h.obj"
+"D:\UE_Pro\EChartTest\Plugins\EChartTools\Intermediate\Build\Win64\UE4Editor\Development\EChartTools\Module.EChartTools.cpp.obj"
+"D:\UE_Pro\EChartTest\Plugins\EChartTools\Intermediate\Build\Win64\UE4Editor\Development\EChartTools\Module.EChartTools.gen.cpp.obj"
+"D:\UE427\UnrealEngine-4.27.0\Engine\Intermediate\Build\Win64\UE4Editor\Development\Default.rc2.res"
+/OUT:"D:\UE_Pro\EChartTest\Plugins\EChartTools\Intermediate\Build\Win64\UE4Editor\Development\EChartTools\UE4Editor-EChartTools-0001.lib"
